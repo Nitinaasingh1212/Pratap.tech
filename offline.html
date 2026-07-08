@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Offline | Nitin Singh</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #3b82f6;
+      --yellow: #f59e0b;
+      --bg: #050813;
+      --text: #f1f5f9;
+      --muted: #475569;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 400px at 20% 30%, rgba(59,130,246,0.12), transparent),
+        radial-gradient(ellipse 500px 350px at 80% 70%, rgba(245,158,11,0.08), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Grid lines */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1 { width: 400px; height: 400px; background: var(--blue); opacity: 0.07; top: -80px; left: -80px; }
+    .orb-2 { width: 300px; height: 300px; background: var(--yellow); opacity: 0.06; bottom: -60px; right: -60px; animation-delay: 3s; }
+
+    @keyframes float {
+      0%,100% { transform: translate(0,0); }
+      50%      { transform: translate(20px,-20px); }
+    }
+
+    /* Icon ring */
+    .icon-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 32px;
+    }
+    .icon-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--blue);
+      border-bottom-color: var(--yellow);
+      animation: spin 4s linear infinite;
+    }
+    .icon-ring-2 {
+      inset: 10px;
+      border-top-color: var(--yellow);
+      border-bottom-color: var(--blue);
+      animation: spin 7s linear infinite reverse;
+      opacity: 0.5;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .icon-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+    }
+
+    /* Logo */
+    .logo {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      color: var(--muted);
+    }
+    .logo span { color: var(--blue); }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #fff, var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 400px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    /* Status card */
+    .status-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 20px 28px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(239,68,68,0.4);
+      animation: pulse-red 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-red {
+      0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+      50%      { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(59,130,246,0.55); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+
+    /* Cached pages */
+    .cached-section h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .cached-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .cached-link {
+      padding: 7px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+    .cached-link:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Footer note */
+    .footer-note {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .footer-note span { color: var(--blue); font-weight: 700; }
+
+    /* Online indicator (shown when back online) */
+    .online-toast {
+      position: fixed;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #22c55e;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(34,197,94,0.4);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 100;
+    }
+    .online-toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="container">
+    <div class="logo"><span>&lt;</span>NS<span>/&gt;</span></div>
+
+    <div class="icon-wrap">
+      <div class="icon-ring"></div>
+      <div class="icon-ring icon-ring-2"></div>
+      <div class="icon-inner">📡</div>
+    </div>
+
+    <h1>You're Offline</h1>
+    <p>
+      Looks like your internet connection dropped. Some pages may still be
+      available from cache — or try again once you're back online.
+    </p>
+
+    <div class="status-card">
+      <div class="status-dot"></div>
+      <span>No internet connection detected</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="retryConnection()">
+        ↻ &nbsp;Try Again
+      </button>
+      <a href="/" class="btn btn-outline">
+        ⌂ &nbsp;Go Home
+      </a>
+    </div>
+
+    <div class="cached-section">
+      <h3>Available offline</h3>
+      <div class="cached-links">
+        <a href="/#about"         class="cached-link">About</a>
+        <a href="/#skills"        class="cached-link">Skills</a>
+        <a href="/#projects"      class="cached-link">Projects</a>
+        <a href="/#achievements"  class="cached-link">Achievements</a>
+        <a href="/#contact"       class="cached-link">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Nitin Singh</span> • Learn • Build • Grow 🚀
+  </div>
+
+  <div class="online-toast" id="onlineToast">
+    ✓ &nbsp;Back online! Reloading…
+  </div>
+
+  <script>
+    /* Retry button */
+    function retryConnection() {
+      const btn = document.querySelector('.btn-primary');
+      btn.textContent = 'Checking…';
+      btn.disabled = true;
+      setTimeout(() => {
+        if (navigator.onLine) {
+          window.location.href = '/';
+        } else {
+          btn.innerHTML = '↻ &nbsp;Try Again';
+          btn.disabled  = false;
+        }
+      }, 1000);
+    }
+
+    /* Auto-redirect when connection is restored */
+    window.addEventListener('online', () => {
+      const toast = document.getElementById('onlineToast');
+      toast.classList.add('show');
+      setTimeout(() => { window.location.href = '/'; }, 1800);
+    });
+
+    /* Keyboard shortcut — Enter to retry */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') retryConnection();
+    });
+  </script>
+</body>
+</html>
