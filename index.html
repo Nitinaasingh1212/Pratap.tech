@@ -1,434 +1,1056 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Nitin | AI Architect — Portfolio with Service Examples</title>
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Fonts: Plus Jakarta Sans + Space Grotesk -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- GSAP for smooth animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Nitin Singh – Full Stack Developer, AI Enthusiast, Freelancer & Student Leader. Building Technology, Solving Problems, and Growing Beyond College." />
+  <meta name="keywords" content="Nitin Singh, Full Stack Developer, AI, Portfolio, Freelancer, React, Node.js" />
+  <meta name="author" content="Nitin Singh" />
+  <meta property="og:title" content="Nitin Singh | Full Stack Developer" />
+  <meta property="og:description" content="Building Technology, Solving Problems, and Growing Beyond College." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/icons/icon-512x512.png" />
+  <meta property="og:url" content="https://nitinsingh.dev" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nitin Singh | Full Stack Developer" />
+  <meta name="twitter:description" content="Building Technology, Solving Problems, and Growing Beyond College." />
+  <meta name="twitter:image" content="assets/icons/icon-512x512.png" />
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: #fefefe;
-            color: #0f172a;
-            overflow-x: hidden;
-            cursor: auto; /* default cursor */
-        }
+  <!-- ── PWA ── -->
+  <meta name="theme-color" content="#3b82f6" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#1d4ed8" media="(prefers-color-scheme: light)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nitin Singh" />
+  <meta name="application-name" content="Nitin Singh" />
+  <meta name="msapplication-TileColor" content="#3b82f6" />
+  <meta name="msapplication-TileImage" content="assets/icons/icon-144x144.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180"  href="assets/icons/icon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="152x152"  href="assets/icons/icon-152x152.png" />
+  <link rel="apple-touch-icon" sizes="144x144"  href="assets/icons/icon-144x144.png" />
+  <link rel="apple-touch-icon" sizes="120x120"  href="assets/icons/icon-128x128.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-72x72.png" />
+  <link rel="icon" type="image/svg+xml"            href="assets/icons/icon.svg" />
+  <link rel="shortcut icon"                        href="assets/icons/icon-96x96.png" />
 
-        /* animated grain texture */
-        .grain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.02;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-            background-repeat: repeat;
-        }
-
-        /* subtle grid background */
-        .grid-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background-image: 
-                linear-gradient(#e2e8f0 1px, transparent 1px),
-                linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 0.25;
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        section {
-            padding: 6rem 0;
-        }
-
-        /* navbar */
-        .navbar {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 1200px;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(20px);
-            border-radius: 80px;
-            padding: 0.8rem 2rem;
-            border: 1px solid rgba(37,99,235,0.2);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.04);
-        }
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .logo {
-            font-family: 'Space Grotesk', monospace;
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #0f2b3d, #2563eb);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-        .nav-links a {
-            text-decoration: none;
-            font-weight: 500;
-            color: #1e293b;
-            transition: 0.2s;
-        }
-        .nav-links a:hover {
-            color: #2563eb;
-        }
-
-        /* hero */
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-        }
-        .hero-badge {
-            background: rgba(37,99,235,0.08);
-            border-radius: 100px;
-            padding: 0.4rem 1.2rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.8rem;
-            border: 0.5px solid rgba(37,99,235,0.3);
-            color: #2563eb;
-            margin-bottom: 1.5rem;
-        }
-        .hero h1 {
-            font-size: 4.8rem;
-            font-weight: 800;
-            line-height: 1.1;
-            background: linear-gradient(125deg, #0c4a6e, #1e40af, #3b82f6);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-        .btn-premium {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 28px;
-            border-radius: 40px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-        .btn-primary-premium {
-            background: #0f172a;
-            color: white;
-            box-shadow: 0 8px 20px -6px #0f172a60;
-        }
-        .btn-primary-premium:hover {
-            background: #1e293b;
-            transform: translateY(-3px);
-        }
-        .btn-outline-premium {
-            border: 1px solid #2563eb;
-            background: rgba(37,99,235,0.02);
-            color: #0f172a;
-        }
-        .btn-outline-premium:hover {
-            background: #2563eb10;
-            transform: translateY(-3px);
-        }
-
-        /* services grid with examples */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        .service-card {
-            background: rgba(255,255,255,0.7);
-            backdrop-filter: blur(12px);
-            border-radius: 2rem;
-            padding: 1.6rem;
-            border: 1px solid rgba(0,0,0,0.03);
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
-        }
-        .service-card:hover {
-            transform: translateY(-6px);
-            background: rgba(255,255,255,0.9);
-            border-color: #2563eb40;
-            box-shadow: 0 20px 30px -12px rgba(37,99,235,0.15);
-        }
-        .service-icon {
-            font-size: 2rem;
-            background: linear-gradient(145deg, #2563eb, #7c3aed);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            margin-bottom: 1rem;
-        }
-        .service-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            letter-spacing: -0.3px;
-        }
-        .examples-list {
-            margin-top: 1rem;
-            border-top: 1px solid rgba(37,99,235,0.15);
-            padding-top: 1rem;
-        }
-        .example-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.85rem;
-            margin-bottom: 0.6rem;
-            color: #2c3e66;
-        }
-        .example-item i {
-            font-size: 0.7rem;
-            color: #2563eb;
-            width: 20px;
-        }
-        .example-item span {
-            font-weight: 500;
-        }
-
-        /* other sections remain premium */
-        .glass-premium {
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(16px);
-            border-radius: 2rem;
-            border: 1px solid rgba(37,99,235,0.2);
-            padding: 2rem;
-        }
-        .project-card-modern {
-            background: white;
-            border-radius: 1.8rem;
-            padding: 1.5rem;
-            transition: 0.3s;
-            border: 1px solid #eef2ff;
-            box-shadow: 0 12px 30px -15px rgba(0,0,0,0.05);
-        }
-        .testimonial-premium {
-            background: rgba(255,255,255,0.7);
-            backdrop-filter: blur(12px);
-            border-radius: 2rem;
-            padding: 1.8rem;
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (max-width: 780px) {
-            .hero h1 { font-size: 2.8rem; }
-            .navbar { width: 95%; padding: 0.6rem 1rem; }
-            .nav-links { gap: 1rem; }
-            .services-grid { grid-template-columns: 1fr; }
-            .container { padding: 0 1.2rem; }
-        }
-    </style>
+  <title>Nitin Singh | Full Stack Developer &amp; AI Enthusiast</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
-<div class="grain"></div>
-<div class="grid-bg"></div>
 
-<nav class="navbar">
-    <div class="nav-container">
-        <div class="logo">Nitin Singh <span style="color:#2563eb;">⎯</span></div>
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#projects">Work</a>
-            <a href="#skills">Skills</a>
-            <a href="#testimonials">Clients</a>
-            <a href="#contact">Contact</a>
-        </div>
+<!-- ===== LOADER ===== -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <span class="loader-text">NS</span>
+  </div>
+</div>
+
+<!-- ===== CURSOR ===== -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">
+      <span class="logo-bracket">&lt;</span>NS<span class="logo-bracket">/&gt;</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#achievements" class="nav-link">Achievements</a></li>
+      <li><a href="#certifications" class="nav-link">Certifications</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#blog" class="nav-link">Blog</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-sun" id="themeIcon"></i>
+      </button>
+      <a href="resume.pdf" download class="btn btn-outline btn-sm">
+        <i class="fas fa-download"></i> Resume
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </div>
 </nav>
 
-<main>
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="reveal">
-                <div class="hero-badge"><i class="fas fa-bolt"></i> India · Global reach</div>
-                <h1>Crafting Smart digital <br> with AI & code</h1>
-                <p style="font-size: 1.3rem; font-weight: 500; margin: 1rem 0; background: linear-gradient(135deg,#334155,#2563eb); background-clip:text; -webkit-background-clip:text; color:transparent;">Nitin · Web Developer | AI Solutions Creator | Tech Freelancer</p>
-                <p style="max-width: 550px; color: #334155; margin-bottom: 2rem;">Building intelligent web ecosystems, AI automation, and high-impact brand experiences for forward-thinking startups.</p>
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <a href="#contact" class="btn-premium btn-primary-premium"><i class="fas fa-paper-plane"></i> Hire Me</a>
-                    <a href="#projects" class="btn-premium btn-outline-premium"><i class="fas fa-bolt"></i> View Projects</a>
-                    <a href="#contact" class="btn-premium btn-outline-premium"><i class="fas fa-comment-dots"></i> Contact Me</a>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span> Available for Freelance
+    </div>
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar">
+        <img src="assets/profile.jpg" alt="Nitin Singh" id="profileImg"
+             onerror="this.style.display='none'; document.getElementById('avatarInitials').style.display='flex';" />
+        <div class="avatar-initials" id="avatarInitials">NS</div>
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring ring-2"></div>
+      </div>
+    </div>
+    <h1 class="hero-name">
+      <span class="name-hi">Hi, I'm</span>
+      <span class="name-main" id="typedName">Nitin Singh</span>
+    </h1>
+    <div class="hero-roles">
+      <span class="role-prefix">I'm a </span>
+      <span class="typed-roles" id="typedRoles"></span>
+    </div>
+    <p class="hero-tagline">
+      "Building Technology, Solving Problems, and Growing Beyond College."
+    </p>
+    <div class="hero-cta">
+      <a href="resume.pdf" download class="btn btn-primary">
+        <i class="fas fa-download"></i> Download Resume
+      </a>
+      <a href="#projects" class="btn btn-secondary">
+        <i class="fas fa-code"></i> View Projects
+      </a>
+      <a href="mailto:nitinsingh@email.com" class="btn btn-accent">
+        <i class="fas fa-briefcase"></i> Hire Me
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <i class="fas fa-envelope"></i> Contact Me
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num counter" data-target="9">0</span>+
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num counter" data-target="3">0</span>+
+        <span class="stat-label">Clients</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num counter" data-target="5">0</span>+
+        <span class="stat-label">Certifications</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num counter" data-target="2206">0</span>
+        <span class="stat-label">TCS CodeVita Rank</span>
+      </div>
+    </div>
+    <div class="hero-social">
+      <a href="https://linkedin.com" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com" target="_blank" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/" target="_blank" class="social-icon" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
 
-    <section id="about">
-        <div class="container">
-            <div class="reveal"><h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 2rem;">About the mind behind</h2></div>
-            <div class="glass-premium">
-                <p style="font-size: 1.1rem; margin-bottom: 1rem;">✨ <strong>Passionate tech creator</strong> from India, merging <strong>web development, AI automation, and digital business solutions</strong>. I architect high-performance platforms, AI chatbots, and automated workflows that empower startups to scale.</p>
-                <p>🚀 Deep experience in full-stack development, AI solutions, UI/UX, and startup strategy. I believe in product-led growth and futuristic design. Let's build something that redefines possibilities.</p>
-                <div style="display: flex; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap;">
-                    <div><i class="fas fa-code"></i> 80+ projects shipped</div>
-                    <div><i class="fas fa-robot"></i> AI-first mindset</div>
-                    <div><i class="fas fa-chart-line"></i> 98% client retention</div>
-                </div>
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Who I Am</span>
+      <h2 class="section-title">About <span class="highlight">Me</span></h2>
+      <p class="section-subtitle">Passionate about building technology that matters</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-col">
+        <div class="about-img-wrap">
+          <div class="about-img-card glass">
+            <img src="assets/about.jpg" alt="Nitin Singh about"
+                 onerror="this.parentElement.innerHTML='<div class=\'about-img-placeholder\'>NS</div>'" />
+          </div>
+          <div class="about-exp-badge glass">
+            <i class="fas fa-code"></i>
+            <div>
+              <strong>Full Stack</strong>
+              <span>Developer</span>
             </div>
+          </div>
+          <div class="about-rank-badge glass">
+            <i class="fas fa-trophy"></i>
+            <div>
+              <strong>#2206</strong>
+              <span>TCS CodeVita</span>
+            </div>
+          </div>
         </div>
-    </section>
+      </div>
+      <div class="about-content-col">
+        <p class="about-text">
+          I am a <strong>B.Tech CSE (AI) student</strong> at Babu Banarasi Das University with a deep passion for
+          <strong>Full Stack Development</strong>, <strong>Artificial Intelligence</strong>, and building real-world solutions.
+        </p>
+        <p class="about-text">
+          I enjoy creating websites, automating processes, leading teams, and helping businesses grow through technology.
+          From hackathons to research publications, I thrive where challenge meets opportunity.
+        </p>
+        <div class="about-info-grid">
+          <div class="info-item"><i class="fas fa-graduation-cap"></i><div><span>University</span><strong>Babu Banarasi Das University</strong></div></div>
+          <div class="info-item"><i class="fas fa-book"></i><div><span>Degree</span><strong>B.Tech CSE (AI)</strong></div></div>
+          <div class="info-item"><i class="fas fa-star"></i><div><span>CGPA</span><strong>7.80 / 10</strong></div></div>
+          <div class="info-item"><i class="fas fa-briefcase"></i><div><span>Experience</span><strong>Web Developer Intern @ TTS</strong></div></div>
+          <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><span>Location</span><strong>Lucknow, India</strong></div></div>
+          <div class="info-item"><i class="fas fa-circle status-green"></i><div><span>Status</span><strong>Available for Work</strong></div></div>
+        </div>
+        <div class="about-cta">
+          <a href="resume.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> Download CV</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Let's Talk</a>
+        </div>
+      </div>
+    </div>
 
-    <!-- Services Section with TWO examples per service -->
-    <section id="services">
-        <div class="container">
-            <div class="reveal"><h2 style="font-size: 2.5rem; font-weight: 700;">Services & delivered examples</h2><p style="color:#475569;">Each service includes two real project references from my portfolio</p></div>
-            <div class="services-grid">
-                <div class="service-card"><div class="service-icon"><i class="fas fa-globe"></i></div><div class="service-title">Website Development</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Portfolio for AI Startup</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Corporate site for FinTech</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-chalkboard-user"></i></div><div class="service-title">PowerPoint Presentation</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Investor pitch deck </span></div><div class="example-item"><i class="fas fa-circle"></i><span>Annual business review deck</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fab fa-instagram"></i></div><div class="service-title">Social Media Post Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>30-day Instagram carousel series</span></div><div class="example-item"><i class="fas fa-circle"></i><span>LinkedIn brand awareness graphics</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-store"></i></div><div class="service-title">E-commerce Website Dev</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Organic products store (WooCommerce)</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Fashion brand with cart & payments</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-landmark"></i></div><div class="service-title">Landing Page Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>SaaS product launch page (75% conv.)</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Mobile app pre-launch waitlist</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-user-astronaut"></i></div><div class="service-title">Portfolio Website Creation</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>3D artist portfolio with animations</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Freelance photographer gallery</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-comment-dots"></i></div><div class="service-title">AI Chatbot Integration</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>WhatsApp AI support for EdTech</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Lead gen chatbot for real estate</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-microchip"></i></div><div class="service-title">AI Automation Solutions</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Zapier + GPT invoice processor</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Social media auto-poster with AI captions</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-pen-nib"></i></div><div class="service-title">Graphic Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Brand identity for coffee chain</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Marketing assets for crypto event</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-trademark"></i></div><div class="service-title">Logo Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Abstract logo for AI health startup</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Minimalist logo for eco-brand</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-building"></i></div><div class="service-title">Brand Identity Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Complete branding for Fintech</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Visual identity for NGO campaign</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-chart-line"></i></div><div class="service-title">Pitch Deck Creation</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>AgriTech startup seed deck</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Web3 product pre-seed deck</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-file-alt"></i></div><div class="service-title">Business Proposal Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>IT services proposal (converted 4 clients)</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Creative agency tender document</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fab fa-instagram"></i></div><div class="service-title">Social Media Post Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>30-day Instagram carousel series</span></div><div class="example-item"><i class="fas fa-circle"></i><span>LinkedIn brand awareness graphics</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-palette"></i></div><div class="service-title">Poster / Banner Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Music festival poster series</span></div><div class="example-item"><i class="fas fa-circle"></i><span>E-commerce sale banners (3 variants)</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-id-card"></i></div><div class="service-title">Resume / CV Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Executive resume for CTO role</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Creative CV for UI/UX designer</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-draw-polygon"></i></div><div class="service-title">UI/UX Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Mobile banking app high-fidelity prototype</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Dashboard UI for logistics platform</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-mobile-alt"></i></div><div class="service-title">Mobile App UI Design</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Fitness tracking app screens</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Food delivery rider app UI</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-qrcode"></i></div><div class="service-title">QR Code Integration</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Restaurant QR menu + ordering system</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Event check-in QR with custom branding</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-chart-simple"></i></div><div class="service-title">SEO Optimization</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>E-commerce SEO (40% traffic increase)</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Local SEO for service business</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-screwdriver-wrench"></i></div><div class="service-title">Website Maintenance</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Monthly security + backup for agency site</span></div><div class="example-item"><i class="fas fa-circle"></i><span>Performance optimization for blog network</span></div></div></div>
-                <div class="service-card"><div class="service-icon"><i class="fas fa-headset"></i></div><div class="service-title">Digital Consultation</div><div class="examples-list"><div class="example-item"><i class="fas fa-circle"></i><span>Tech stack audit for SaaS startup</span></div><div class="example-item"><i class="fas fa-circle"></i><span>AI integration roadmap for retail brand</span></div></div></div>
+    <!-- Education & Experience Timeline -->
+    <div class="timeline-section">
+      <div class="timeline-col">
+        <h3 class="timeline-heading"><i class="fas fa-graduation-cap"></i> Education</h3>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass">
+              <span class="timeline-year">2022 – 2026</span>
+              <h4>B.Tech Computer Science Engineering (AI)</h4>
+              <p>Babu Banarasi Das University</p>
+              <span class="timeline-badge">CGPA: 7.80</span>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
+      <div class="timeline-col">
+        <h3 class="timeline-heading"><i class="fas fa-briefcase"></i> Experience</h3>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot accent"></div>
+            <div class="timeline-card glass">
+              <span class="timeline-year">May 2025 – Aug 2025</span>
+              <h4>Web Developer Intern</h4>
+              <p>TTS Software Company</p>
+              <span class="timeline-badge accent-badge">Internship</span>
+            </div>
+          </div>
+        </div>
+        <h3 class="timeline-heading mt-2"><i class="fas fa-users"></i> Responsibilities</h3>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot yellow"></div>
+            <div class="timeline-card glass">
+              <h4>Student Coordinator – AIRC</h4>
+              <p>AI Research Centre, NSS Unit-5, School of Engineering</p>
+              <p class="small-text">Organized technical events, workshops, hackathons &amp; conferences</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Projects Section (additional sample projects) -->
-    <section id="projects">
-        <div class="container">
-            <div class="reveal"><h2 style="font-size: 2.5rem; font-weight: 700;">Signature projects</h2></div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 2rem;">
-                <div class="project-card-modern"><i class="fas fa-cake-candles fa-2x" style="color:#2563eb; margin-bottom: 1rem;"></i><h3>Cake Heaven by Priyanka</h3><p>Client website with dynamic ordering & visual storytelling — increased conversion by 40%.</p></div>
-                <div class="project-card-modern"><i class="fas fa-utensils fa-2x" style="color:#2563eb; margin-bottom: 1rem;"></i><h3>Food Ordering + QR System</h3><p>Contactless QR menu & real-time order management for modern restaurants.</p></div>
-                <div class="project-card-modern"><i class="fas fa-microphone-alt fa-2x" style="color:#2563eb; margin-bottom: 1rem;"></i><h3>AI Event Resources & Workshop</h3><p>Automated content generation + workshop materials using LLM pipelines.</p></div>
-                <div class="project-card-modern"><i class="fas fa-microchip fa-2x" style="color:#2563eb; margin-bottom: 1rem;"></i><h3>Soil Testing Device (Arduino)</h3><p>IoT hardware + dashboard for real-time soil analytics, startup ready.</p></div>
-                <div class="project-card-modern"><i class="fas fa-seedling fa-2x" style="color:#2563eb; margin-bottom: 1rem;"></i><h3>Organic Agro Tech Pitch Deck</h3><p>Strategic pitch deck + brand identity that raised initial seed funding.</p></div>
-            </div>
-        </div>
-    </section>
+<!-- ===== SKILLS ===== -->
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What I Know</span>
+      <h2 class="section-title">My <span class="highlight">Skills</span></h2>
+      <p class="section-subtitle">Technologies and tools I work with</p>
+    </div>
+    <div class="skills-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="programming">Programming</button>
+      <button class="filter-btn" data-filter="frontend">Frontend</button>
+      <button class="filter-btn" data-filter="backend">Backend</button>
+      <button class="filter-btn" data-filter="database">Database</button>
+      <button class="filter-btn" data-filter="tools">Tools</button>
+      <button class="filter-btn" data-filter="ai">AI &amp; Automation</button>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card glass reveal" data-category="programming"><i class="skill-icon">C</i><span>C</span></div>
+      <div class="skill-card glass reveal" data-category="programming"><i class="skill-icon">C++</i><span>C++</span></div>
+      <div class="skill-card glass reveal" data-category="programming"><i class="fab fa-java skill-icon"></i><span>Java</span></div>
+      <div class="skill-card glass reveal" data-category="programming frontend"><i class="fab fa-js skill-icon"></i><span>JavaScript</span></div>
+      <div class="skill-card glass reveal" data-category="programming"><i class="fab fa-python skill-icon"></i><span>Python</span></div>
+      <div class="skill-card glass reveal" data-category="programming database"><i class="fas fa-database skill-icon"></i><span>SQL</span></div>
+      <div class="skill-card glass reveal" data-category="frontend"><i class="fab fa-html5 skill-icon"></i><span>HTML5</span></div>
+      <div class="skill-card glass reveal" data-category="frontend"><i class="fab fa-css3-alt skill-icon"></i><span>CSS3</span></div>
+      <div class="skill-card glass reveal" data-category="frontend"><i class="fab fa-react skill-icon"></i><span>React.js</span></div>
+      <div class="skill-card glass reveal" data-category="frontend"><i class="skill-icon tw">TW</i><span>Tailwind CSS</span></div>
+      <div class="skill-card glass reveal" data-category="frontend"><i class="fab fa-bootstrap skill-icon"></i><span>Bootstrap</span></div>
+      <div class="skill-card glass reveal" data-category="backend"><i class="fab fa-node-js skill-icon"></i><span>Node.js</span></div>
+      <div class="skill-card glass reveal" data-category="backend"><i class="skill-icon ex">Ex</i><span>Express.js</span></div>
+      <div class="skill-card glass reveal" data-category="backend"><i class="fas fa-exchange-alt skill-icon"></i><span>REST API</span></div>
+      <div class="skill-card glass reveal" data-category="database"><i class="fas fa-database skill-icon"></i><span>MySQL</span></div>
+      <div class="skill-card glass reveal" data-category="database"><i class="skill-icon mg">MG</i><span>MongoDB</span></div>
+      <div class="skill-card glass reveal" data-category="database"><i class="fas fa-fire skill-icon"></i><span>Firebase</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fab fa-git-alt skill-icon"></i><span>Git</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fab fa-github skill-icon"></i><span>GitHub</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fas fa-code skill-icon"></i><span>VS Code</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fas fa-paper-plane skill-icon"></i><span>Postman</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fab fa-figma skill-icon"></i><span>Figma</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fas fa-palette skill-icon"></i><span>Canva</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fas fa-file-powerpoint skill-icon"></i><span>PowerPoint</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fas fa-server skill-icon"></i><span>Hostinger</span></div>
+      <div class="skill-card glass reveal" data-category="tools"><i class="fas fa-cloud skill-icon"></i><span>Vercel</span></div>
+      <div class="skill-card glass reveal" data-category="ai"><i class="fas fa-robot skill-icon"></i><span>ChatGPT</span></div>
+      <div class="skill-card glass reveal" data-category="ai"><i class="fas fa-brain skill-icon"></i><span>AI Tools</span></div>
+      <div class="skill-card glass reveal" data-category="ai"><i class="fas fa-cogs skill-icon"></i><span>n8n Automation</span></div>
+      <div class="skill-card glass reveal" data-category="ai"><i class="fas fa-lightbulb skill-icon"></i><span>Prompt Engineering</span></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Skills -->
-    <section id="skills">
-        <div class="container">
-            <div class="reveal"><h2 style="font-size: 2.5rem; font-weight: 700;">Tech & craft</h2></div>
-            <div class="glass-premium" style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;">
-                <span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">HTML/CSS</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">JavaScript</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">React</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">Web Design</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">UI/UX</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">AI Tools</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">Automation</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">Graphic Design</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">Canva</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">PPT Design</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">Branding</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">Arduino</span><span style="background:#eef2ff; padding:0.5rem 1.2rem; border-radius:40px;">Problem Solving</span>
-            </div>
-        </div>
-    </section>
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What I Offer</span>
+      <h2 class="section-title">My <span class="highlight">Services</span></h2>
+      <p class="section-subtitle">End-to-end solutions for your digital needs</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card glass reveal">
+        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Full Stack Development</h3>
+        <p>Complete web applications built with React, Node.js, Express &amp; databases. Scalable, fast &amp; secure.</p>
+        <ul class="service-list">
+          <li>Portfolio Websites</li>
+          <li>Business Websites</li>
+          <li>E-commerce Platforms</li>
+        </ul>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon accent-icon"><i class="fas fa-robot"></i></div>
+        <h3>AI Automation</h3>
+        <p>Automate repetitive tasks and workflows using AI tools, n8n, and intelligent integrations.</p>
+        <ul class="service-list">
+          <li>Workflow Automation</li>
+          <li>AI Tool Integration</li>
+          <li>Prompt Engineering</li>
+        </ul>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon yellow-icon"><i class="fas fa-paint-brush"></i></div>
+        <h3>Graphic Design</h3>
+        <p>Creative and professional visual designs for your brand identity and digital presence.</p>
+        <ul class="service-list">
+          <li>Logo Design</li>
+          <li>PPT &amp; Pitch Deck</li>
+          <li>Social Media Design</li>
+        </ul>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon"><i class="fas fa-tools"></i></div>
+        <h3>Maintenance &amp; SEO</h3>
+        <p>Keep your website fast, updated and ranking high on search engines.</p>
+        <ul class="service-list">
+          <li>Website Maintenance</li>
+          <li>SEO Optimization</li>
+          <li>Performance Tuning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Testimonials -->
-    <section id="testimonials">
-        <div class="container">
-            <div class="reveal"><h2 style="font-size: 2.5rem; font-weight: 700;">Client voices</h2></div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 2rem;">
-                <div class="testimonial-premium"><i class="fas fa-quote-left fa-2x" style="color:#2563eb; opacity:0.4;"></i><p style="margin:1rem 0;">“Nitin built a sophisticated e-commerce + AI chatbot that elevated our customer experience.”</p><h4>— Priyanka S.</h4></div>
-                <div class="testimonial-premium"><i class="fas fa-quote-left fa-2x" style="color:#2563eb; opacity:0.4;"></i><p style="margin:1rem 0;">“His AI automation and design thinking helped us secure investor confidence.”</p><h4>— Rohan Mehta</h4></div>
-                <div class="testimonial-premium"><i class="fas fa-quote-left fa-2x" style="color:#2563eb; opacity:0.4;"></i><p style="margin:1rem 0;">“The QR food ordering system increased table turnover by 25%. Nitin’s dedication is unmatched.”</p><h4>— Anjali Verma</h4></div>
-            </div>
-        </div>
-    </section>
+<!-- ===== PROJECTS ===== -->
+<section class="section section-alt" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">My Work</span>
+      <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+      <p class="section-subtitle">Real-world solutions I've built</p>
+    </div>
+    <div class="project-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+      <button class="filter-btn" data-filter="ai-ml">AI / ML</button>
+      <button class="filter-btn" data-filter="mobile">Mobile</button>
+      <button class="filter-btn" data-filter="hardware">Hardware</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
 
-    <!-- Contact -->
-    <section id="contact">
-        <div class="container">
-            <div class="reveal"><h2 style="font-size: 2.5rem; font-weight: 700;">Initiate a conversation</h2></div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                <div class="glass-premium">
-                    <div style="margin-bottom: 1.5rem;"><i class="fas fa-envelope" style="color:#2563eb;"></i> <a href="mailto:nitinaa1212@gmail.com" style="text-decoration:none; color:#0f172a;">nitinaa1212@gmail.com</a></div>
-                    <div style="margin-bottom: 1.5rem;"><i class="fab fa-whatsapp" style="color:#2563eb;"></i> <a href="#" style="text-decoration:none; color:#0f172a;">+91 91517 84806</a></div>
-                    <div style="margin-bottom: 1.5rem;"><i class="fab fa-linkedin" style="color:#2563eb;"></i> <a href="www.linkedin.com/in/nitin-singh-905025233" style="text-decoration:none; color:#0f172a;">linkedin.com/in/Nitin Singh</a></div>
-                   
-                <div>
-                    <form id="exampleForm" style="background: white; padding: 1.8rem; border-radius: 2rem; border:1px solid #e2e8f0;">
-                        <input type="text" placeholder="Full name" style="width:100%; padding:1rem; margin-bottom:1rem; border-radius:2rem; border:1px solid #e2e8f0;" required>
-                        <input type="email" placeholder="Email" style="width:100%; padding:1rem; margin-bottom:1rem; border-radius:2rem; border:1px solid #e2e8f0;" required>
-                        <textarea rows="4" placeholder="Tell me about your project..." style="width:100%; padding:1rem; border-radius:1.5rem; border:1px solid #e2e8f0;"></textarea>
-                        <button type="submit" class="btn-premium btn-primary-premium" style="width:100%; margin-top:1rem;"><i class="fas fa-paper-plane"></i> Send</button>
-                    </form>
-                </div>
-            </div>
+      <div class="project-card glass reveal" data-category="fullstack" data-project="cornerclub">
+        <div class="project-img">
+          <div class="project-img-placeholder">🏟️</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('cornerclub')">View Details</button>
+          </div>
         </div>
-    </section>
-</main>
-<footer style="text-align:center; padding:2rem; border-top:1px solid #eef2ff; color:#64748b;">
-    <p>© 2025 Nitin — AI-Augmented Craftsmanship. Every service backed by real examples.</p>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Firebase</span></div>
+          <h3>CornerClub</h3>
+          <p>Full Stack Sports &amp; Event Booking Platform with user management and responsive UI.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+            <a href="#" class="btn-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal" data-category="fullstack" data-project="cakeheaven">
+        <div class="project-img">
+          <div class="project-img-placeholder">🎂</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('cakeheaven')">View Details</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <h3>Cake Heaven by Priyanka</h3>
+          <p>Business website for a cake store with product showcase and ordering system.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+            <a href="#" class="btn-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal" data-category="fullstack" data-project="food">
+        <div class="project-img">
+          <div class="project-img-placeholder">🍕</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('food')">View Details</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">QR</span></div>
+          <h3>Food Ordering Website</h3>
+          <p>QR ordering and responsive food ordering platform for restaurants.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+            <a href="#" class="btn-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal" data-category="ai-ml" data-project="plantdisease">
+        <div class="project-img">
+          <div class="project-img-placeholder">🌿</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('plantdisease')">View Details</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">ResNet</span><span class="tag">DenseNet</span><span class="tag">Deep Learning</span></div>
+          <h3>Plant Leaf Disease Detection</h3>
+          <p>Deep learning model using ResNet, DenseNet, Xception, InceptionV3 for disease classification.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal" data-category="ai-ml" data-project="pharmaguard">
+        <div class="project-img">
+          <div class="project-img-placeholder">💊</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('pharmaguard')">View Details</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">AI/ML</span><span class="tag">Hackathon</span></div>
+          <h3>PharmaGuard</h3>
+          <p>Pharmacogenomic Risk Prediction System developed at RIFT Hackathon.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal" data-category="hardware" data-project="soil">
+        <div class="project-img">
+          <div class="project-img-placeholder">🌱</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('soil')">View Details</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Arduino</span><span class="tag">IoT</span><span class="tag">Agriculture</span></div>
+          <h3>Soil Testing Device</h3>
+          <p>Arduino-based agriculture technology project for soil health monitoring.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal" data-category="fullstack" data-project="transaction">
+        <div class="project-img">
+          <div class="project-img-placeholder">💳</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('transaction')">View Details</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">Eclipse</span></div>
+          <h3>Transaction Management GUI</h3>
+          <p>Desktop application for managing financial transactions with Java and JavaFX.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal" data-category="fullstack" data-project="chatbot">
+        <div class="project-img">
+          <div class="project-img-placeholder">🤖</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('chatbot')">View Details</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">Google API</span></div>
+          <h3>Chat Bot</h3>
+          <p>Conversational chatbot built with JavaScript, HTML, CSS, and Google API.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal" data-category="mobile" data-project="calculator">
+        <div class="project-img">
+          <div class="project-img-placeholder">📱</div>
+          <div class="project-overlay">
+            <button class="btn btn-sm btn-primary" onclick="openModal('calculator')">View Details</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Java</span><span class="tag">Android Studio</span></div>
+          <h3>Calculator App</h3>
+          <p>Android calculator application built with Java and Android Studio.</p>
+          <div class="project-links">
+            <a href="#" class="btn-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT MODAL ===== -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal glass" id="modalContent">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== ACHIEVEMENTS ===== -->
+<section class="section" id="achievements">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Milestones</span>
+      <h2 class="section-title">My <span class="highlight">Achievements</span></h2>
+      <p class="section-subtitle">Recognition and accomplishments</p>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card glass reveal">
+        <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+        <div class="achievement-content">
+          <h3>TCS CodeVita Season 13</h3>
+          <p>Achieved <strong>Global Rank 2206</strong> in one of India's most prestigious coding competitions.</p>
+          <span class="achievement-year">2024</span>
+        </div>
+      </div>
+      <div class="achievement-card glass reveal">
+        <div class="achievement-icon accent-icon"><i class="fas fa-book-open"></i></div>
+        <div class="achievement-content">
+          <h3>IEEE Research Publication</h3>
+          <p>Co-authored a research paper published in an IEEE indexed journal.</p>
+          <span class="achievement-year">2024–2025</span>
+        </div>
+      </div>
+      <div class="achievement-card glass reveal">
+        <div class="achievement-icon yellow-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="achievement-content">
+          <h3>Event Organizer</h3>
+          <p>Organized multiple technical workshops, hackathons, and conferences as Student Coordinator.</p>
+          <span class="achievement-year">2023–2025</span>
+        </div>
+      </div>
+      <div class="achievement-card glass reveal">
+        <div class="achievement-icon"><i class="fas fa-users"></i></div>
+        <div class="achievement-content">
+          <h3>Student Coordinator – AIRC</h3>
+          <p>Led the AI Research Centre at NSS Unit-5, School of Engineering, BBDU.</p>
+          <span class="achievement-year">2024–2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CERTIFICATIONS ===== -->
+<section class="section section-alt" id="certifications">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Credentials</span>
+      <h2 class="section-title">My <span class="highlight">Certifications</span></h2>
+      <p class="section-subtitle">Verified skills and completed courses</p>
+    </div>
+    <div class="certs-grid" id="certsGrid">
+      <div class="cert-card glass reveal">
+        <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+        <div class="cert-body">
+          <h3>Add Your Certificate</h3>
+          <p>Issuing Organization</p>
+          <span class="cert-date">Month Year</span>
+        </div>
+        <div class="cert-actions">
+          <button class="btn-link" onclick="viewCert('cert1')"><i class="fas fa-eye"></i> View</button>
+          <a href="#" download class="btn-link"><i class="fas fa-download"></i> PDF</a>
+        </div>
+      </div>
+      <div class="cert-card glass reveal">
+        <div class="cert-icon accent-icon"><i class="fas fa-award"></i></div>
+        <div class="cert-body">
+          <h3>Add Your Certificate</h3>
+          <p>Issuing Organization</p>
+          <span class="cert-date">Month Year</span>
+        </div>
+        <div class="cert-actions">
+          <button class="btn-link" onclick="viewCert('cert2')"><i class="fas fa-eye"></i> View</button>
+          <a href="#" download class="btn-link"><i class="fas fa-download"></i> PDF</a>
+        </div>
+      </div>
+      <div class="cert-add-card glass reveal" id="addCertBtn" onclick="toggleAdminCert()">
+        <i class="fas fa-plus-circle"></i>
+        <p>Add Certificate</p>
+        <span class="small-text">(Admin)</span>
+      </div>
+    </div>
+    <!-- Admin cert form (hidden) -->
+    <div class="admin-form glass" id="certAdminForm" style="display:none;">
+      <h4>Add Certificate (Admin)</h4>
+      <input type="password" id="adminPass" placeholder="Admin password" class="form-input" />
+      <input type="text" id="certTitle" placeholder="Certificate title" class="form-input" />
+      <input type="text" id="certOrg" placeholder="Issuing organization" class="form-input" />
+      <input type="text" id="certDate" placeholder="Date (e.g. June 2024)" class="form-input" />
+      <input type="file" id="certFile" accept=".pdf,.jpg,.png" class="form-input" />
+      <button class="btn btn-primary" onclick="addCertificate()">Add Certificate</button>
+      <button class="btn btn-outline" onclick="toggleAdminCert()">Cancel</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Visual Story</span>
+      <h2 class="section-title">My <span class="highlight">Gallery</span></h2>
+      <p class="section-subtitle">Events, workshops, and milestones</p>
+    </div>
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-gfilter="all">All</button>
+      <button class="filter-btn" data-gfilter="events">Events</button>
+      <button class="filter-btn" data-gfilter="workshops">Workshops</button>
+      <button class="filter-btn" data-gfilter="certificates">Certificates</button>
+      <button class="filter-btn" data-gfilter="projects">Projects</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item glass reveal" data-gcat="events" onclick="openLightbox(this)">
+        <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Event Photo 1</span></div>
+        <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item glass reveal" data-gcat="workshops" onclick="openLightbox(this)">
+        <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Workshop Photo</span></div>
+        <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item glass reveal" data-gcat="certificates" onclick="openLightbox(this)">
+        <div class="gallery-placeholder"><i class="fas fa-certificate"></i><span>Certificate</span></div>
+        <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item glass reveal" data-gcat="projects" onclick="openLightbox(this)">
+        <div class="gallery-placeholder"><i class="fas fa-code"></i><span>Project Screenshot</span></div>
+        <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item glass reveal" data-gcat="events" onclick="openLightbox(this)">
+        <div class="gallery-placeholder"><i class="fas fa-users"></i><span>Event Photo 2</span></div>
+        <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item glass reveal" data-gcat="workshops" onclick="openLightbox(this)">
+        <div class="gallery-placeholder"><i class="fas fa-chalkboard-teacher"></i><span>Hackathon</span></div>
+        <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <div class="lightbox-content" id="lightboxContent"></div>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section section-alt" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Kind Words</span>
+      <h2 class="section-title">Client <span class="highlight">Testimonials</span></h2>
+      <p class="section-subtitle">What people say about working with me</p>
+    </div>
+    <div class="testimonials-slider" id="testimonialsSlider">
+      <div class="testimonial-card glass active">
+        <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+        <p class="testimonial-text">
+          "Nitin delivered our business website exactly as we imagined. Professional, responsive, and incredibly fast. Highly recommend!"
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PK</div>
+          <div>
+            <strong>Priyanka K.</strong>
+            <span>Cake Heaven – Client</span>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testimonial-card glass">
+        <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+        <p class="testimonial-text">
+          "His understanding of both AI and web development made him stand out. He automated our workflow and saved us hours every week."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AM</div>
+          <div>
+            <strong>A. Mehta</strong>
+            <span>Business Owner</span>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testimonial-card glass">
+        <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+        <p class="testimonial-text">
+          "Great team leader and technically sound developer. Nitin organized our technical fest flawlessly."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RS</div>
+          <div>
+            <strong>R. Sharma</strong>
+            <span>Faculty – BBDU</span>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="prevTestimonial()"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-dots" id="sliderDots">
+        <span class="dot active" onclick="goToTestimonial(0)"></span>
+        <span class="dot" onclick="goToTestimonial(1)"></span>
+        <span class="dot" onclick="goToTestimonial(2)"></span>
+      </div>
+      <button class="slider-btn" onclick="nextTestimonial()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section class="section" id="blog">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Thoughts & Stories</span>
+      <h2 class="section-title">Beyond <span class="highlight">College</span></h2>
+      <p class="section-subtitle">Experiences, learnings, and insights</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card glass reveal">
+        <div class="blog-img-placeholder"><i class="fas fa-code"></i></div>
+        <div class="blog-body">
+          <span class="blog-tag">Development</span>
+          <h3>From Zero to Full Stack: My Journey</h3>
+          <p>How I went from learning basic HTML to building complete web applications in under 2 years.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-calendar"></i> June 2025</span>
+            <a href="#" class="btn-link">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card glass reveal">
+        <div class="blog-img-placeholder accent-bg"><i class="fas fa-robot"></i></div>
+        <div class="blog-body">
+          <span class="blog-tag accent-tag">AI</span>
+          <h3>AI Tools That Changed My Workflow</h3>
+          <p>The automation tools and AI solutions that doubled my productivity as a student developer.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-calendar"></i> May 2025</span>
+            <a href="#" class="btn-link">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card glass reveal">
+        <div class="blog-img-placeholder yellow-bg"><i class="fas fa-trophy"></i></div>
+        <div class="blog-body">
+          <span class="blog-tag yellow-tag">Hackathon</span>
+          <h3>Lessons from RIFT Hackathon</h3>
+          <p>What I learned building PharmaGuard in 24 hours — teamwork, pressure, and rapid prototyping.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-calendar"></i> April 2025</span>
+            <a href="#" class="btn-link">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">Contact <span class="highlight">Me</span></h2>
+      <p class="section-subtitle">Let's build something amazing together</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item glass reveal">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <span>Email</span>
+            <a href="mailto:nitinsingh@email.com">nitinsingh@email.com</a>
+          </div>
+        </div>
+        <div class="contact-item glass reveal">
+          <i class="fab fa-linkedin"></i>
+          <div>
+            <span>LinkedIn</span>
+            <a href="https://linkedin.com" target="_blank">linkedin.com/in/nitinsingh</a>
+          </div>
+        </div>
+        <div class="contact-item glass reveal">
+          <i class="fab fa-github"></i>
+          <div>
+            <span>GitHub</span>
+            <a href="https://github.com" target="_blank">github.com/nitinsingh</a>
+          </div>
+        </div>
+        <div class="contact-item glass reveal">
+          <i class="fab fa-instagram"></i>
+          <div>
+            <span>Instagram</span>
+            <a href="https://instagram.com" target="_blank">@nitin.singh</a>
+          </div>
+        </div>
+        <div class="contact-item glass reveal">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <span>WhatsApp</span>
+            <a href="https://wa.me/91XXXXXXXXXX" target="_blank">+91 XXXXXXXXXX</a>
+          </div>
+        </div>
+        <div class="availability-card glass reveal">
+          <div class="avail-dot"></div>
+          <div>
+            <strong>Available for Freelance</strong>
+            <p>Open to full-time, part-time, and project-based work.</p>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form glass reveal" id="contactForm" onsubmit="handleFormSubmit(event)">
+        <h3>Send a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" name="name" placeholder="Your name" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" name="email" placeholder="your@email.com" class="form-input" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fsubject">Subject</label>
+          <input type="text" id="fsubject" name="subject" placeholder="What's this about?" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label for="fmessage">Message</label>
+          <textarea id="fmessage" name="message" rows="5" placeholder="Tell me about your project..." class="form-input" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <p class="form-success" id="formSuccess" style="display:none;">
+          <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-bg">
+    <div class="footer-orb"></div>
+  </div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo">
+          <span class="logo-bracket">&lt;</span>NS<span class="logo-bracket">/&gt;</span>
+        </a>
+        <p>Building Technology, Solving Problems,<br/>and Growing Beyond College.</p>
+        <div class="footer-social">
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Full Stack Dev</a></li>
+          <li><a href="#services">AI Automation</a></li>
+          <li><a href="#services">Graphic Design</a></li>
+          <li><a href="#services">SEO &amp; Maintenance</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Visitor Counter</h4>
+        <div class="visitor-counter glass">
+          <i class="fas fa-eye"></i>
+          <div>
+            <span class="visitor-num" id="visitorCount">—</span>
+            <span>Total Visitors</span>
+          </div>
+        </div>
+        <a href="resume.pdf" download class="btn btn-primary mt-1"><i class="fas fa-download"></i> Download Resume</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="footerYear"></span> Nitin Singh. All rights reserved.</p>
+      <p class="footer-motto">Learn • Build • Grow 🚀</p>
+    </div>
+  </div>
 </footer>
 
-<script>
-    gsap.registerPlugin(ScrollTrigger);
-    const reveals = document.querySelectorAll('.reveal');
-    function revealScroll() {
-        reveals.forEach(el => {
-            const windowHeight = window.innerHeight;
-            const revealTop = el.getBoundingClientRect().top;
-            if (revealTop < windowHeight - 150) el.classList.add('active');
-        });
-    }
-    window.addEventListener('scroll', revealScroll);
-    revealScroll();
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
 
-    // form submission handler
-    document.getElementById('exampleForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        alert('🚀 Message sent! Nitin will respond within 12 hours.');
-        e.target.reset();
+<script src="script.js"></script>
+
+<!-- ===== PWA: Service Worker Registration ===== -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' })
+        .then((reg) => {
+          console.log('[PWA] Service Worker registered. Scope:', reg.scope);
+
+          /* Notify user when a new SW version is waiting */
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner();
+              }
+            });
+          });
+        })
+        .catch((err) => console.warn('[PWA] SW registration failed:', err));
+
+      /* Reload page after the new SW takes control */
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) { refreshing = true; window.location.reload(); }
+      });
     });
+  }
+
+  /* ── Update Banner ── */
+  function showUpdateBanner() {
+    const banner = document.getElementById('pwaBanner');
+    if (banner) banner.classList.add('show');
+  }
+  function applyUpdate() {
+    navigator.serviceWorker.controller?.postMessage({ type: 'SKIP_WAITING' });
+  }
+  function dismissBanner() {
+    document.getElementById('pwaBanner')?.classList.remove('show');
+  }
+
+  /* ── Install Prompt (Add to Home Screen) ── */
+  let deferredPrompt = null;
+  const installBtn   = document.getElementById('pwaInstallBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    /* Show the install button after a short delay */
+    setTimeout(() => installBtn?.classList.add('show'), 4000);
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    installBtn?.classList.remove('show');
+    console.log('[PWA] App installed successfully.');
+  });
+
+  function installPWA() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choice) => {
+      if (choice.outcome === 'accepted') {
+        console.log('[PWA] User accepted install prompt');
+      }
+      deferredPrompt = null;
+      installBtn?.classList.remove('show');
+    });
+  }
 </script>
+
+<!-- ===== PWA: Update Available Banner ===== -->
+<div id="pwaBanner" class="pwa-banner">
+  <div class="pwa-banner-inner">
+    <span>✨ A new version is available!</span>
+    <button onclick="applyUpdate()" class="pwa-banner-btn">Update</button>
+    <button onclick="dismissBanner()" class="pwa-banner-close" aria-label="Dismiss">✕</button>
+  </div>
+</div>
+
+<!-- ===== PWA: Install Button (floating) ===== -->
+<button id="pwaInstallBtn" class="pwa-install-btn" onclick="installPWA()" aria-label="Install app">
+  <span class="pwa-install-icon">📲</span>
+  <span class="pwa-install-text">Install App</span>
+</button>
 </body>
 </html>
